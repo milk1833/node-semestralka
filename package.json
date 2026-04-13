@@ -1,0 +1,21 @@
+{
+  "name": "todos-semestralka",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "dev": "node index.js",
+  "db:generate": "drizzle-kit generate --dialect=sqlite --schema=./src/schema.js --out=./drizzle",
+  "db:push": "drizzle-kit push --dialect=sqlite --schema=./src/schema.js --url=file:db.sqlite"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.13",
+    "@libsql/client": "^0.15.15",
+    "drizzle-orm": "^0.44.6",
+    "ejs": "^3.1.10",
+    "hono": "^4.12.8"
+  },
+  "devDependencies": {
+    "drizzle-kit": "^0.31.4"
+  }
+}

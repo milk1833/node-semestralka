@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Detail úkolu</title>
+</head>
+<body>
+<h1>Detail úkolu</h1>
+ 
+    <p><strong>ID:</strong> <%= todo.id %></p>
+<p><strong>Název:</strong> <%= todo.title %></p>
+<p><strong>Stav:</strong> <%= todo.done ? "hotovo" : "nehotovo" %></p>
+ 
+    <h2>Upravit název</h2>
+ 
+    <form method="post" action="/update-todo/<%= todo.id %>">
+<input type="text" name="title" value="<%= todo.title %>" required />
+<button type="submit">Uložit změny</button>
+</form>
+ 
+    <p><a href="/">Zpět na hlavní stránku</a></p>
+</body>
+</html>

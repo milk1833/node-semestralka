@@ -1,27 +1,48 @@
 <!DOCTYPE html>
 <html lang="cs">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title><%= title %></title>
-</head>
-<body>
-<h1><%= title %></h1>
- 
-    <form method="post" action="/add-todo">
-<input
-        type="text"
-        name="title"
-        placeholder="Napiš nový úkol"
-        required
-      />
-<button type="submit">Přidat todo</button>
-</form>
- 
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+
+    <% if (user) { %>
+      <p>Přihlášen jako: <strong><%= user.name %></strong> (<%= user.email %>)
+      — <a href="/logout">Odhlásit se</a></p>
+    <% } else { %>
+      <p>
+        <a href="/login">Přihlásit se</a>
+        nebo
+        <a href="/register">Registrovat se</a>
+      </p>
+    <% } %>
+
     <hr />
- 
-    <p>Seznam úkolů z databáze:</p>
- 
-    <%- include("_todos.html") %>
-</body>
+
+    <form method="post" action="/add-todo">
+      <input type="text" name="title" placeholder="Napiš nový úkol" required />
+      <button type="submit">Přidat todo</button>
+    </form>
+
+    <hr />
+
+    <p>Seznam úkolů:</p>
+
+    <div id="todos">
+      <%- include("_todos.html") %>
+    </div>
+
+    <script>
+      const ws = new WebSocket("ws://localhost:3000/ws")
+
+      ws.addEventListener("message", (message) => {
+        const json = JSON.parse(message.data)
+        if (json.type === "todos") {
+          document.getElementById("todos").innerHTML = json.html
+        }
+      })
+    </script>
+  </body>
 </html>

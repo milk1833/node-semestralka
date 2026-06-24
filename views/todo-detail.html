@@ -1,24 +1,54 @@
+cat /home/claude/todo-detail.html
+Output
+
 <!DOCTYPE html>
 <html lang="cs">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Detail úkolu</title>
-</head>
-<body>
-<h1>Detail úkolu</h1>
- 
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail úkolu</title>
+  </head>
+  <body>
+    <h1>Detail úkolu</h1>
+
     <p><strong>ID:</strong> <%= todo.id %></p>
-<p><strong>Název:</strong> <%= todo.title %></p>
-<p><strong>Stav:</strong> <%= todo.done ? "hotovo" : "nehotovo" %></p>
- 
-    <h2>Upravit název</h2>
- 
+    <p><strong>Název:</strong> <%= todo.title %></p>
+    <p><strong>Stav:</strong> <%= todo.done ? "hotovo" : "nehotovo" %></p>
+    <p><strong>Priorita:</strong> <%= todo.priority %></p>
+
+    <h2>Upravit úkol</h2>
     <form method="post" action="/update-todo/<%= todo.id %>">
-<input type="text" name="title" value="<%= todo.title %>" required />
-<button type="submit">Uložit změny</button>
-</form>
- 
-    <p><a href="/">Zpět na hlavní stránku</a></p>
-</body>
+      <label>
+        Název:
+        <input type="text" name="title" value="<%= todo.title %>" required />
+      </label>
+
+      <br />
+
+      <label>
+        Priorita:
+        <select name="priority">
+          <option value="low" <%= todo.priority === 'low' ? 'selected' : '' %>>Nízká</option>
+          <option value="normal" <%= todo.priority === 'normal' ? 'selected' : '' %>>Normální</option>
+          <option value="high" <%= todo.priority === 'high' ? 'selected' : '' %>>Vysoká</option>
+        </select>
+      </label>
+
+      <br /><br />
+
+      <button type="submit">Uložit změny</button>
+    </form>
+
+    <hr />
+
+    <a href="/toggle-todo/<%= todo.id %>">
+      <%= todo.done ? "Označit jako nehotové" : "Označit jako hotové" %>
+    </a>
+    &nbsp;|&nbsp;
+    <a href="/remove-todo/<%= todo.id %>">Smazat úkol</a>
+
+    <hr />
+
+    <a href="/">← Zpět na hlavní stránku</a>
+  </body>
 </html>

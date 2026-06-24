@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registrace</title>
+  </head>
+  <body>
+    <h1>Registrace</h1>
+
+    <% if (error) { %>
+      <p style="color: red;"><%= error %></p>
+    <% } %>
+
+    <form method="post" action="/register">
+      <label>
+        Jméno:
+        <input type="text" name="name" required />
+      </label>
+      <br />
+      <label>
+        Email:
+        <input type="email" name="email" required />
+      </label>
+      <br />
+      <label>
+        Heslo:
+        <input type="password" name="password" required />
+      </label>
+      <br /><br />
+      <button type="submit">Registrovat se</button>
+    </form>
+
+    <hr />
+    <p>Už máš účet? <a href="/login">Přihlás se</a></p>
+    <p><a href="/">← Zpět na hlavní stránku</a></p>
+  </body>
+</html>

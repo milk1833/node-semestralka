@@ -1,26 +1,18 @@
 <% if (todos.length === 0) { %>
-<p>Zatím nejsou v databázi žádné úkoly.</p>
+  <p>Zatím nejsou v databázi žádné úkoly.</p>
 <% } else { %>
-<ul>
-<% for (const todo of todos) { %>
-<li>
-<strong><%= todo.title %></strong>
-
-        —
-<%= todo.done ? "hotovo" : "nehotovo" %>
-
-        —
-<a href="/todo/<%= todo.id %>">Detail</a>
-
-        —
-<a href="/toggle-todo/<%= todo.id %>">
-<%= todo.done ? "Označit jako nehotové" : "Označit jako hotové" %>
-</a>
-
-        —
-<a href="/remove-todo/<%= todo.id %>">Smazat</a>
-</li>
+  <ul>
+    <% for (const todo of todos) { %>
+      <li>
+        <strong><%= todo.title %></strong>
+        — <%= todo.done ? "hotovo" : "nehotovo" %>
+        — priorita: <%= todo.priority %>
+        — <a href="/todo/<%= todo.id %>">Detail</a>
+        — <a href="/toggle-todo/<%= todo.id %>">
+          <%= todo.done ? "Označit jako nehotové" : "Označit jako hotové" %>
+        </a>
+        — <a href="/remove-todo/<%= todo.id %>">Smazat</a>
+      </li>
+    <% } %>
+  </ul>
 <% } %>
-</ul>
-<% } %>
- 
